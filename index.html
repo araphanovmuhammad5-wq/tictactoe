@@ -37,14 +37,16 @@
         .cell.win { background: #22c55e !important; color: #fff !important; }
         @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
         .restart-btn { margin-top: 25px; padding: 12px 30px; font-size: 1rem; font-weight: bold; color: #0f172a; background: #38bdf8; border: none; border-radius: 10px; cursor: pointer; }
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: none; justify-content: center; align-items: center; z-index: 100; padding: 20px; }
-        .modal-overlay.show { display: flex; }
+        
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 100; padding: 20px; opacity: 0; visibility: hidden; transition: 0.3s; }
+        .modal-overlay.show { opacity: 1; visibility: visible; }
         .modal-content { background: #1e293b; padding: 25px; border-radius: 20px; text-align: center; border: 2px solid #38bdf8; max-width: 90%; width: 380px; max-height: 80vh; display: flex; flex-direction: column; }
         .modal-title { font-size: 1.8rem; margin-bottom: 10px; text-transform: uppercase; }
         .win-text { color: #22c55e; }
         .lose-text { color: #f43f5e; }
         .draw-text { color: #94a3b8; }
         .modal-btn { padding: 12px 20px; font-size: 1rem; font-weight: bold; color: #0f172a; background: #38bdf8; border: none; border-radius: 10px; cursor: pointer; margin-top: 15px; }
+        
         .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; overflow-y: auto; flex-grow: 1; }
         .shop-item { background: #334155; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer; border: 2px solid transparent; }
         .shop-item.bought { border-color: #22c55e; }
@@ -53,6 +55,7 @@
         .style-default.x { color: #f43f5e; } .style-default.o { color: #38bdf8; }
         .style-fire.x { color: #ff4500; } .style-fire.o { color: #ffa500; }
         .style-cosmos.x { color: #a855f7; } .style-cosmos.o { color: #2dd4bf; }
+        
         .quest-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; overflow-y: auto; flex-grow: 1; }
         .quest-item { background: #334155; padding: 15px; border-radius: 10px; text-align: left; border-left: 4px solid #10b981; }
         .quest-item.completed { border-left-color: #22c55e; opacity: 0.7; }
@@ -61,6 +64,7 @@
         .quest-reward { font-size: 0.9rem; color: #f59e0b; font-weight: bold; }
         .quest-progress { height: 6px; background: #1e293b; border-radius: 3px; margin-top: 8px; }
         .quest-progress-bar { height: 100%; background: #10b981; width: 0%; }
+        
         #toast { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); background: #22c55e; color: #fff; padding: 12px 24px; border-radius: 30px; font-weight: bold; opacity: 0; transition: 0.3s; z-index: 200; pointer-events: none; }
         #toast.show { opacity: 1; top: 40px; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
