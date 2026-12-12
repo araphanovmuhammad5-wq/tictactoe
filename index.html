@@ -360,4 +360,68 @@
             }
             if (!board.includes('')) {
                 gameActive = false; statusElement.textContent = "Ничья! 🤝";
-                if (!isGameRated) {
+                if (!isGameRated) { playerData.stats.draws++; showModal('draw'); updateQuestProgress('draw'); updateQuestProgress('play'); saveData(); isGameRated = true; }
+                return;
+            }
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            if (currentPlayer === 'X') statusElement.textContent = "Твой ход (X)";
+        }
+        
+        function botMove() {
+            if (!gameActive) return; let move = null;
+            if (currentDifficulty === 'easy') {
+                const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+                move = freeCells[Math.floor(Math.random() * freeCells.length)];
+            } else if (currentDifficulty === 'medium') {
+                move = findBestMove('O') ?? findBestMove('X');
+                if (move === null && board[4] === '') move = 4;
+                if (move === null) { const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null); move = freeCells[Math.floor(Math.random() * freeCells.length)]; }
+            } else { move = minimax(board, 'O').index; }
+            if (move !== null && move !== undefined) { makeMove(move, 'O'); if (gameActive) statusElement.textContent = "Твой ход (X)"; }
+        }
+        
+        function findBestMove(player) {
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                if (board[a] === player && board[b] === player && board[c] === '') return c;
+                if (board[a] === player && board[c] === player && board[b] === '') return b;
+                if (board[b] === player && board[c] === player && board[a] === '') return a;
+            } return null;
+        }
+        
+        function minimax(newBoard, player) {
+            const availSpots = newBoard.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+            if (checkWin(newBoard, 'X')) return { score: -10 };
+            if (checkWin(newBoard, 'O')) return { score: 10 };
+            if (availSpots.length === 0) return { score: 0 };
+            const moves = [];
+            for (let i = 0; i < availSpots.length; i++) {
+                const move = {}; move.index = availSpots[i]; newBoard[availSpots[i]] = player;
+                if (player === 'O') { move.score = minimax(newBoard, 'X').score; } else { move.score = minimax(newBoard, 'O').score; }
+                newBoard[availSpots[i]] = ''; moves.push(move);
+            }
+            let bestMove = 0;
+            if (player === 'O') { let bestScore = -Infinity; for (let i = 0; i < moves.length; i++) { if (moves[i].score > bestScore) { bestScore = moves[i].score; bestMove = i; } } }
+            else { let bestScore = Infinity; for (let i = 0; i < moves.length; i++) { if (moves[i].score < bestScore) { bestScore = moves[i].score; bestMove = i; } } }
+            return moves[bestMove];
+        }
+        
+        function checkWin(board, player) {
+            for (let i = 0; i < winningConditions.length; i++) { const [a, b, c] = winningConditions[i]; if (board[a] === player && board[b] === player && board[c] === player) return true; }
+            return false;
+        }
+        
+        function restartGame() {
+            board = ['', '', '', '', '', '', '', '', '']; currentPlayer = 'X'; gameActive = true; isGameRated = false;
+            resultModal.classList.remove('show'); statusElement.textContent = "Твой ход (X)"; createBoard();
+        }
+        
+        playBtn.addEventListener('click', () => { currentDifficulty = difficultySelect.value; mainMenu.style.display = 'none'; gameScreen.style.display = 'flex'; restartGame(); });
+        backBtn.addEventListener('click', () => { gameScreen.style.display = 'none'; mainMenu.style.display = 'flex'; resultModal.classList.remove('show'); });
+        restartBtn.addEventListener('click', restartGame);
+        modalPlayAgain.addEventListener('click', restartGame);
+        
+        loadData();
+    </script>
+</body>
+</html>
