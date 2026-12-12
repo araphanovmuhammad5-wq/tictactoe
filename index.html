@@ -27,8 +27,10 @@
             align-items: center;
             justify-content: center;
             min-height: 100vh;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
             transition: background 0.5s ease;
+            padding: 20px 0;
         }
 
         /* --- ГЛАВНОЕ МЕНЮ --- */
@@ -38,17 +40,18 @@
             align-items: center;
             background: rgba(15, 23, 42, 0.85);
             backdrop-filter: blur(10px);
-            padding: 30px;
+            padding: 25px;
             border-radius: 20px;
             border: 2px solid #38bdf8;
             box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
-            width: 90%;
-            max-width: 400px;
+            width: 95%;
+            max-width: 420px;
             animation: fadeIn 0.5s ease;
+            margin: auto;
         }
 
         h1 {
-            font-size: 2.2rem;
+            font-size: 2rem;
             margin-bottom: 15px;
             text-transform: uppercase;
             letter-spacing: 2px;
@@ -62,7 +65,7 @@
             background: #1e293b;
             border-radius: 12px;
             padding: 15px;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -70,7 +73,7 @@
         }
 
         .profile-info h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 4px; }
-        .profile-info p { font-size: 0.9rem; color: #94a3b8; }
+        .profile-info p { font-size: 0.85rem; color: #94a3b8; }
         
         .elo-badge {
             background: #0ea5e9;
@@ -78,32 +81,32 @@
             padding: 8px 12px;
             border-radius: 20px;
             font-weight: bold;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
         }
 
         .menu-group {
             width: 100%;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
         }
 
         .menu-group label {
             display: block;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             color: #94a3b8;
-            margin-bottom: 8px;
+            margin-bottom: 6px;
             text-transform: uppercase;
             letter-spacing: 1px;
         }
 
         select, .wallpaper-btn {
             width: 100%;
-            padding: 12px;
+            padding: 10px;
             background: #1e293b;
             color: #fff;
             border: 2px solid #334155;
             border-radius: 10px;
-            font-size: 1rem;
+            font-size: 0.95rem;
             cursor: pointer;
             outline: none;
             transition: all 0.2s;
@@ -111,27 +114,47 @@
 
         select:focus, .wallpaper-btn:hover {
             border-color: #38bdf8;
-            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
         }
 
         .wallpaper-options {
             display: flex;
-            gap: 10px;
-            margin-top: 10px;
+            gap: 8px;
         }
 
         .wallpaper-btn {
             flex: 1;
             text-align: center;
-            font-size: 0.85rem;
-            padding: 8px;
+            font-size: 0.8rem;
+            padding: 6px;
         }
 
-        .play-btn {
+        .main-actions {
+            display: flex;
+            gap: 8px;
+            width: 100%;
             margin-top: 10px;
+        }
+
+        .action-btn {
+            flex: 1;
+            padding: 12px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #0f172a;
+            background: #38bdf8;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .action-btn.shop-btn { background: #f59e0b; color: #fff; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+        .action-btn.quest-btn { background: #10b981; color: #fff; box-shadow: 0 0 15px rgba(16, 185, 129, 0.4); }
+
+        .play-btn {
             width: 100%;
             padding: 15px;
-            font-size: 1.4rem;
+            font-size: 1.3rem;
             font-weight: bold;
             color: #0f172a;
             background: #38bdf8;
@@ -141,13 +164,12 @@
             box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
             transition: all 0.2s;
             text-transform: uppercase;
-            letter-spacing: 2px;
+            margin-top: 10px;
         }
 
-        .play-btn:hover {
-            background: #0ea5e9;
+        .play-btn:hover, .action-btn:hover {
             transform: scale(1.02);
-            box-shadow: 0 0 30px rgba(56, 189, 248, 0.8);
+            filter: brightness(1.1);
         }
 
         /* --- ИГРОВОЙ ЭКРАН --- */
@@ -157,13 +179,14 @@
             align-items: center;
             animation: fadeIn 0.5s ease;
             position: relative;
+            width: 100%;
+            max-width: 400px;
         }
 
         .header {
             display: flex;
             justify-content: space-between;
             width: 100%;
-            max-width: 350px;
             margin-bottom: 20px;
             align-items: center;
         }
@@ -174,28 +197,23 @@
             border: none;
             font-size: 1rem;
             cursor: pointer;
-            padding: 5px 10px;
-            transition: color 0.2s;
         }
-
-        .back-btn:hover { color: #fff; }
 
         .status {
             font-size: 1.1rem;
             color: #94a3b8;
-            transition: color 0.3s;
             text-align: center;
         }
 
         .board {
             display: grid;
-            grid-template-columns: repeat(3, 100px);
-            grid-template-rows: repeat(3, 100px);
+            grid-template-columns: repeat(3, 90px);
+            grid-template-rows: repeat(3, 90px);
             gap: 10px;
             background: rgba(30, 41, 59, 0.8);
             padding: 15px;
             border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
         }
 
         .cell {
@@ -204,7 +222,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 4rem;
+            font-size: 3.5rem;
             font-weight: bold;
             cursor: pointer;
             transition: all 0.2s ease;
@@ -212,128 +230,119 @@
         }
 
         .cell:hover { background: #475569; transform: scale(0.95); }
-
-        .cell.x { color: #f43f5e; text-shadow: 0 0 15px rgba(244, 63, 94, 0.6); }
-        .cell.o { color: #38bdf8; text-shadow: 0 0 15px rgba(56, 189, 248, 0.6); }
-
         .cell.marked { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .cell.win { background: #22c55e !important; color: #fff !important; text-shadow: 0 0 10px #fff; }
 
         @keyframes popIn {
             0% { transform: scale(0); opacity: 0; }
             100% { transform: scale(1); opacity: 1; }
         }
 
-        .cell.win {
-            background: #22c55e !important;
-            color: #fff !important;
-            text-shadow: 0 0 10px #fff;
-            animation: pulseWin 1s infinite alternate;
-        }
-
-        @keyframes pulseWin {
-            from { box-shadow: 0 0 10px #22c55e; }
-            to { box-shadow: 0 0 30px #22c55e; }
-        }
-
         .restart-btn {
             margin-top: 25px;
             padding: 12px 30px;
-            font-size: 1.1rem;
+            font-size: 1rem;
             font-weight: bold;
             color: #0f172a;
             background: #38bdf8;
             border: none;
             border-radius: 10px;
             cursor: pointer;
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
-            transition: all 0.2s;
         }
 
-        .restart-btn:hover { background: #0ea5e9; transform: translateY(-2px); }
-
-        /* --- МОДАЛЬНОЕ ОКНО (ВСПЛЫВАЮЩАЯ НАДПИСЬ) --- */
+        /* --- МОДАЛЬНЫЕ ОКНА --- */
         .modal-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(5px);
-            display: none; /* Скрыто по умолчанию */
-            justify-content: center;
-            align-items: center;
-            z-index: 100;
-            opacity: 0;
-            transition: opacity 0.3s ease;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px);
+            display: none; justify-content: center; align-items: center;
+            z-index: 100; opacity: 0; transition: opacity 0.3s ease;
+            padding: 20px;
         }
 
-        .modal-overlay.show {
-            display: flex;
-            opacity: 1;
-        }
+        .modal-overlay.show { display: flex; opacity: 1; }
 
         .modal-content {
-            background: #1e293b;
-            padding: 40px;
-            border-radius: 20px;
-            text-align: center;
-            border: 2px solid #38bdf8;
+            background: #1e293b; padding: 25px; border-radius: 20px;
+            text-align: center; border: 2px solid #38bdf8;
             box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
-            transform: scale(0.8);
-            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            max-width: 90%;
+            transform: scale(0.8); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%; width: 380px;
+            max-height: 80vh; display: flex; flex-direction: column;
         }
 
-        .modal-overlay.show .modal-content {
-            transform: scale(1);
-        }
+        .modal-overlay.show .modal-content { transform: scale(1); }
 
-        .modal-title {
-            font-size: 2.5rem;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            text-shadow: 0 0 15px currentColor;
-        }
-
+        .modal-title { font-size: 1.8rem; margin-bottom: 10px; text-transform: uppercase; text-shadow: 0 0 15px currentColor; }
         .modal-title.win-text { color: #22c55e; }
         .modal-title.lose-text { color: #f43f5e; }
         .modal-title.draw-text { color: #94a3b8; }
 
         .modal-btn {
-            padding: 12px 30px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #0f172a;
-            background: #38bdf8;
-            border: none;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: all 0.2s;
-            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            padding: 12px 20px; font-size: 1rem; font-weight: bold;
+            color: #0f172a; background: #38bdf8; border: none; border-radius: 10px;
+            cursor: pointer; margin-top: 15px;
         }
 
-        .modal-btn:hover {
-            background: #0ea5e9;
-            transform: scale(1.05);
+        /* --- МАГАЗИН --- */
+        .shop-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px;
+            overflow-y: auto; padding-right: 5px; flex-grow: 1;
+        }
+        .shop-item {
+            background: #334155; padding: 10px; border-radius: 10px; text-align: center;
+            cursor: pointer; border: 2px solid transparent;
+        }
+        .shop-item.bought { border-color: #22c55e; }
+        .shop-item.selected { border-color: #38bdf8; box-shadow: 0 0 10px #38bdf8; }
+        .shop-item-locked { opacity: 0.5; cursor: not-allowed; }
+        
+        .style-default.x { color: #f43f5e; text-shadow: 0 0 10px #f43f5e; }
+        .style-default.o { color: #38bdf8; text-shadow: 0 0 10px #38bdf8; }
+        .style-fire.x { color: #ff4500; text-shadow: 0 0 15px #ff4500; }
+        .style-fire.o { color: #ffa500; text-shadow: 0 0 15px #ffa500; }
+        .style-cosmos.x { color: #a855f7; text-shadow: 0 0 15px #a855f7; }
+        .style-cosmos.o { color: #2dd4bf; text-shadow: 0 0 15px #2dd4bf; }
+
+        /* --- ЗАДАНИЯ --- */
+        .quest-list {
+            display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;
+            overflow-y: auto; padding-right: 5px; flex-grow: 1;
+        }
+        .quest-item {
+            background: #334155; padding: 15px; border-radius: 10px; text-align: left;
+            border-left: 4px solid #10b981; position: relative;
+        }
+        .quest-item.completed { border-left-color: #22c55e; opacity: 0.7; }
+        .quest-title { font-weight: bold; font-size: 1rem; margin-bottom: 5px; }
+        .quest-desc { font-size: 0.85rem; color: #94a3b8; margin-bottom: 8px; }
+        .quest-reward { font-size: 0.9rem; color: #f59e0b; font-weight: bold; }
+        .quest-progress {
+            height: 6px; background: #1e293b; border-radius: 3px; margin-top: 8px; overflow: hidden;
+        }
+        .quest-progress-bar {
+            height: 100%; background: #10b981; width: 0%; transition: width 0.3s;
+        }
+
+        /* Уведомление (Тост) */
+        #toast {
+            position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+            background: #22c55e; color: #fff; padding: 12px 24px; border-radius: 30px;
+            font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            opacity: 0; transition: opacity 0.3s, top 0.3s; z-index: 200;
+            pointer-events: none; text-align: center; font-size: 0.9rem;
+        }
+        #toast.show { opacity: 1; top: 40px; }
+
+        @media (max-width: 400px) {
+            .board { grid-template-columns: repeat(3, 80px); grid-template-rows: repeat(3, 80px); }
+            .cell { font-size: 3rem; }
+            h1 { font-size: 1.6rem; }
+            .modal-title { font-size: 1.5rem; }
         }
 
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
-        }
-
-        @media (max-width: 400px) {
-            .board {
-                grid-template-columns: repeat(3, 80px);
-                grid-template-rows: repeat(3, 80px);
-                gap: 8px;
-                padding: 10px;
-            }
-            .cell { font-size: 3rem; border-radius: 8px; }
-            h1 { font-size: 1.8rem; }
-            #main-menu { padding: 20px; }
-            .modal-title { font-size: 2rem; }
         }
     </style>
 </head>
@@ -346,7 +355,7 @@
         <div class="profile-box">
             <div class="profile-info">
                 <h3 id="rank-title">Новичок</h3>
-                <p>Победы: <span id="win-count">0</span> | Поражения: <span id="lose-count">0</span></p>
+                <p>🏆 Победы: <span id="win-count">0</span> | 💀 Поражения: <span id="lose-count">0</span></p>
             </div>
             <div class="elo-badge" id="elo-display">0 ELO</div>
         </div>
@@ -369,6 +378,11 @@
             </div>
         </div>
 
+        <div class="main-actions">
+            <button class="action-btn shop-btn" id="open-shop-btn">🛒 Магазин</button>
+            <button class="action-btn quest-btn" id="open-quests-btn">📜 Задания</button>
+        </div>
+
         <button class="play-btn" id="play-btn">Играть</button>
     </div>
 
@@ -384,7 +398,7 @@
         <button class="restart-btn" id="restart">Начать заново</button>
     </div>
 
-    <!-- ВСПЛЫВАЮЩЕЕ ОКНО (МОДАЛКА) -->
+    <!-- МОДАЛКА РЕЗУЛЬТАТА -->
     <div class="modal-overlay" id="result-modal">
         <div class="modal-content">
             <h2 class="modal-title" id="modal-title-text">ПОБЕДА!</h2>
@@ -392,26 +406,146 @@
         </div>
     </div>
 
+    <!-- МОДАЛКА МАГАЗИНА -->
+    <div class="modal-overlay" id="shop-modal">
+        <div class="modal-content">
+            <h2 class="modal-title" style="color: #f59e0b; margin-bottom: 10px;">🛒 МАГАЗИН</h2>
+            <p style="color: #94a3b8; margin-bottom: 15px; font-size: 0.9rem;">Трать ELO на крутые скины</p>
+            <div class="shop-grid" id="shop-grid"></div>
+            <button class="modal-btn" id="close-shop-btn" style="background: #94a3b8;">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- МОДАЛКА ЗАДАНИЙ -->
+    <div class="modal-overlay" id="quests-modal">
+        <div class="modal-content">
+            <h2 class="modal-title" style="color: #10b981; margin-bottom: 5px;">📜 ЕЖЕДНЕВНЫЕ ЗАДАНИЯ</h2>
+            <p style="color: #94a3b8; margin-bottom: 15px; font-size: 0.85rem;">Обновляются каждые 24 часа</p>
+            <div class="quest-list" id="quest-list"></div>
+            <button class="modal-btn" id="close-quests-btn" style="background: #94a3b8;">Закрыть</button>
+        </div>
+    </div>
+
+    <!-- ТОСТ -->
+    <div id="toast">Уведомление</div>
+
     <script>
-        // --- СИСТЕМА ЭЛО И СТАТИСТИКИ ---
+        // --- ГЕНЕРАТОР ЗАДАНИЙ ---
+        // Каждый день мы берем дату и используем её как "сид" для генерации одних и тех же 5 заданий.
+        const questTemplates = [
+            { id: 'win', title: 'Победитель', desc: 'Одержи {n} побед', baseN: [1, 2, 3], reward: 30 },
+            { id: 'play', title: 'Активный игрок', desc: 'Сыграй {n} матчей', baseN: [2, 3, 5], reward: 20 },
+            { id: 'win_streak', title: 'На волне', desc: 'Победи {n} раза подряд', baseN: [1, 2, 3], reward: 50 },
+            { id: 'hard_win', title: 'Убийца ботов', desc: 'Победи на сложности "Сложная" {n} раз', baseN: [1, 2], reward: 80 },
+            { id: 'draw', title: 'Миротворец', desc: 'Сделай {n} ничьих', baseN: [1, 2], reward: 25 }
+        ];
+
         let playerData = {
             elo: 0,
             wins: 0,
             losses: 0,
-            difficulty: 'medium'
+            difficulty: 'medium',
+            lastDaily: null,
+            unlockedSkins: ['default'],
+            currentSkin: 'default',
+            questDate: null, // Дата генерации квестов
+            quests: [], // Массив текущих квестов
+            // Счетчики для квестов
+            stats: { wins: 0, plays: 0, winStreak: 0, hardWins: 0, draws: 0 }
         };
 
+        const SKINS = {
+            'default': { name: 'Классика', price: 0 },
+            'fire': { name: 'Огонь и Лёд', price: 200 },
+            'cosmos': { name: 'Космос', price: 500 }
+        };
+
+        // Генератор псевдослучайных чисел на основе даты (чтобы у всех были одни и те же задания)
+        function getDailyQuests() {
+            const todayStr = new Date().toDateString();
+            if (playerData.questDate === todayStr && playerData.quests.length > 0) {
+                return playerData.quests; // Если уже сгенерировали сегодня, возвращаем их
+            }
+
+            // Простой сид на основе даты
+            let seed = 0;
+            for (let i = 0; i < todayStr.length; i++) seed += todayStr.charCodeAt(i);
+            
+            const random = () => {
+                let x = Math.sin(seed++) * 10000;
+                return x - Math.floor(x);
+            };
+
+            const generatedQuests = [];
+            const usedTemplates = [];
+
+            for (let i = 0; i < 5; i++) {
+                let template;
+                do {
+                    template = questTemplates[Math.floor(random() * questTemplates.length)];
+                } while (usedTemplates.includes(template.id) && usedTemplates.length < questTemplates.length);
+                
+                usedTemplates.push(template.id);
+                const n = template.baseN[Math.floor(random() * template.baseN.length)];
+                
+                generatedQuests.push({
+                    id: template.id,
+                    title: template.title,
+                    desc: template.desc.replace('{n}', n),
+                    target: n,
+                    current: 0,
+                    reward: template.reward,
+                    completed: false,
+                    claimed: false
+                });
+            }
+
+            playerData.questDate = todayStr;
+            playerData.quests = generatedQuests;
+            playerData.stats = { wins: 0, plays: 0, winStreak: 0, hardWins: 0, draws: 0 }; // Сбрасываем прогресс
+            
+            saveData();
+            return generatedQuests;
+        }
+
+        // --- ЗАГРУЗКА/СОХРАНЕНИЕ ---
         function loadData() {
-            const saved = localStorage.getItem('tictactoe_data');
-            if (saved) playerData = JSON.parse(saved);
+            const saved = localStorage.getItem('tictactoe_data_v3');
+            if (saved) {
+                playerData = { ...playerData, ...JSON.parse(saved) };
+                if(!playerData.quests) playerData.quests = [];
+                if(!playerData.stats) playerData.stats = { wins: 0, plays: 0, winStreak: 0, hardWins: 0, draws: 0 };
+            }
+            checkDailyReward();
+            getDailyQuests();
             updateUI();
         }
 
         function saveData() {
-            localStorage.setItem('tictactoe_data', JSON.stringify(playerData));
+            localStorage.setItem('tictactoe_data_v3', JSON.stringify(playerData));
             updateUI();
         }
 
+        // --- ЕЖЕДНЕВНАЯ НАГРАДА ---
+        function checkDailyReward() {
+            const today = new Date().toDateString();
+            if (playerData.lastDaily !== today) {
+                playerData.elo += 50;
+                playerData.lastDaily = today;
+                saveData();
+                setTimeout(() => showToast("+50 ELO за ежедневный вход!"), 1000);
+            }
+        }
+
+        // --- УВЕДОМЛЕНИЯ ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // --- РАНГИ И UI ---
         function getRank(elo) {
             if (elo < 100) return "Новичок";
             if (elo < 300) return "Бронза";
@@ -428,7 +562,7 @@
             document.getElementById('lose-count').textContent = playerData.losses;
         }
 
-        // --- ЭЛЕМЕНТЫ ИНТЕРФЕЙСА ---
+        // --- ЭЛЕМЕНТЫ ---
         const mainMenu = document.getElementById('main-menu');
         const gameScreen = document.getElementById('game-screen');
         const playBtn = document.getElementById('play-btn');
@@ -437,9 +571,19 @@
         const resultModal = document.getElementById('result-modal');
         const modalTitle = document.getElementById('modal-title-text');
         const modalPlayAgain = document.getElementById('modal-play-again');
+        const shopModal = document.getElementById('shop-modal');
+        const openShopBtn = document.getElementById('open-shop-btn');
+        const closeShopBtn = document.getElementById('close-shop-btn');
+        const shopGrid = document.getElementById('shop-grid');
+        
+        const questsModal = document.getElementById('quests-modal');
+        const openQuestsBtn = document.getElementById('open-quests-btn');
+        const closeQuestsBtn = document.getElementById('close-quests-btn');
+        const questListEl = document.getElementById('quest-list');
 
         let currentDifficulty = 'medium';
 
+        // --- СМЕНА ОБОЕВ ---
         function changeWallpaper(type) {
             const root = document.documentElement;
             if (type === 'default') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #0f172a, #1e1b4b)');
@@ -447,21 +591,124 @@
             if (type === 'nature') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #064e3b, #065f46)');
         }
 
-        playBtn.addEventListener('click', () => {
-            currentDifficulty = difficultySelect.value;
-            playerData.difficulty = currentDifficulty;
-            mainMenu.style.display = 'none';
-            gameScreen.style.display = 'flex';
-            restartGame();
-        });
+        // --- МАГАЗИН ---
+        function renderShop() {
+            shopGrid.innerHTML = '';
+            for (const [key, skin] of Object.entries(SKINS)) {
+                const isBought = playerData.unlockedSkins.includes(key);
+                const isSelected = playerData.currentSkin === key;
+                const canAfford = playerData.elo >= skin.price;
 
-        backBtn.addEventListener('click', () => {
-            gameScreen.style.display = 'none';
-            mainMenu.style.display = 'flex';
-            resultModal.classList.remove('show'); // Закрываем модалку при выходе
-        });
+                const el = document.createElement('div');
+                el.className = `shop-item ${isBought ? 'bought' : (canAfford ? '' : 'shop-item-locked')} ${isSelected ? 'selected' : ''}`;
+                let statusText = isSelected ? 'Выбран' : (isBought ? 'Выбрать' : `${skin.price} ELO`);
+                
+                el.innerHTML = `
+                    <div style="font-size: 2rem; margin-bottom: 5px;" class="style-${key}">
+                        <span class="x">X</span> <span class="o">O</span>
+                    </div>
+                    <div style="font-size: 0.9rem; font-weight: bold;">${skin.name}</div>
+                    <div style="font-size: 0.8rem; color: #aaa; margin-top: 5px;">${statusText}</div>
+                `;
 
-        // --- ЛОГИКА ИГРЫ ---
+                el.onclick = () => {
+                    if (isBought) {
+                        playerData.currentSkin = key;
+                        saveData(); renderShop();
+                    } else if (canAfford) {
+                        playerData.elo -= skin.price;
+                        playerData.unlockedSkins.push(key);
+                        playerData.currentSkin = key;
+                        saveData(); renderShop();
+                        showToast(`Куплен скин: ${skin.name}`);
+                    } else {
+                        showToast("Недостаточно ELO!");
+                    }
+                };
+                shopGrid.appendChild(el);
+            }
+        }
+
+        // --- ОТРИСОВКА КВЕСТОВ ---
+        function renderQuests() {
+            questListEl.innerHTML = '';
+            const quests = getDailyQuests();
+            
+            quests.forEach((q, index) => {
+                const el = document.createElement('div');
+                el.className = `quest-item ${q.completed ? 'completed' : ''}`;
+                
+                let btnHtml = '';
+                if (q.completed && !q.claimed) {
+                    btnHtml = `<button class="modal-btn" style="margin-top:10px; padding:5px 10px; font-size:0.8rem;" onclick="claimQuest(${index})">Забрать +${q.reward} ELO</button>`;
+                } else if (q.claimed) {
+                    btnHtml = `<div style="color: #22c55e; font-size: 0.8rem; margin-top: 5px; font-weight: bold;">✔ Получено</div>`;
+                }
+
+                const progressPercent = Math.min(100, (q.current / q.target) * 100);
+
+                el.innerHTML = `
+                    <div class="quest-title">${q.title}</div>
+                    <div class="quest-desc">${q.desc}</div>
+                    <div class="quest-reward">Награда: ${q.reward} ELO</div>
+                    <div class="quest-progress">
+                        <div class="quest-progress-bar" style="width: ${progressPercent}%"></div>
+                    </div>
+                    <div style="font-size: 0.75rem; color: #94a3b8; margin-top: 5px; text-align: right;">
+                        ${q.current} / ${q.target}
+                    </div>
+                    ${btnHtml}
+                `;
+                questListEl.appendChild(el);
+            });
+        }
+
+        window.claimQuest = function(index) {
+            const q = playerData.quests[index];
+            if (q.completed && !q.claimed) {
+                q.claimed = true;
+                playerData.elo += q.reward;
+                saveData();
+                renderQuests();
+                showToast(`Получено ${q.reward} ELO!`);
+            }
+        };
+
+        // Обновление прогресса квестов
+        function updateQuestProgress(action, amount = 1) {
+            const quests = getDailyQuests();
+            let updated = false;
+
+            quests.forEach(q => {
+                if (q.completed || q.claimed) return;
+
+                if (q.id === action) {
+                    q.current += amount;
+                    playerData.stats[action] += amount;
+                    updated = true;
+                }
+                
+                // Для побед подряд проверяем отдельно
+                if (q.id === 'win_streak' && action === 'win') {
+                     q.current = playerData.stats.winStreak;
+                     updated = true;
+                }
+
+                if (q.current >= q.target) {
+                    q.completed = true;
+                }
+            });
+
+            if (updated) saveData();
+        }
+
+        // --- ИНИЦИАЛИЗАЦИЯ КНОПОК ---
+        openShopBtn.onclick = () => { renderShop(); shopModal.classList.add('show'); };
+        closeShopBtn.onclick = () => { shopModal.classList.remove('show'); };
+        openQuestsBtn.onclick = () => { renderQuests(); questsModal.classList.add('show'); };
+        closeQuestsBtn.onclick = () => { questsModal.classList.remove('show'); };
+
+        // --- ИГРОВАЯ ЛОГИКА ---
         const boardElement = document.getElementById('board');
         const statusElement = document.getElementById('status');
         const restartBtn = document.getElementById('restart');
@@ -491,11 +738,9 @@
         function handleCellClick(e) {
             const cellElement = e.target;
             const index = parseInt(cellElement.dataset.index);
-
             if (board[index] !== '' || !gameActive || currentPlayer !== 'X') return;
 
             makeMove(index, 'X');
-            
             if (gameActive) {
                 statusElement.textContent = "Ход бота...";
                 setTimeout(botMove, 300);
@@ -506,230 +751,28 @@
             board[index] = player;
             const cellElement = boardElement.querySelector(`[data-index="${index}"]`);
             cellElement.textContent = player;
-            cellElement.classList.add(player.toLowerCase(), 'marked');
+            cellElement.className = `cell style-${playerData.currentSkin} ${player.toLowerCase()} marked`;
             cellElement.style.cursor = 'default';
-
             checkResult(player);
         }
 
-        // Звуковой сигнал (генерация звука без файлов)
+        // Звук
         function playSound(type) {
-            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-            const oscillator = audioCtx.createOscillator();
-            const gainNode = audioCtx.createGain();
-            
-            oscillator.connect(gainNode);
-            gainNode.connect(audioCtx.destination);
-            
-            if (type === 'win') {
-                oscillator.type = 'square';
-                oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
-                oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
-                oscillator.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.2);
-                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.5);
-            } else if (type === 'lose') {
-                oscillator.type = 'sawtooth';
-                oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
-                oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.5);
-                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.5);
-            } else if (type === 'draw') {
-                oscillator.type = 'sine';
-                oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
-                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
-                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
-                oscillator.start();
-                oscillator.stop(audioCtx.currentTime + 0.3);
-            }
-        }
-
-        function showModal(type) {
-            resultModal.classList.add('show');
-            if (type === 'win') {
-                modalTitle.textContent = "ПОБЕДА! 🏆";
-                modalTitle.className = "modal-title win-text";
-                playSound('win');
-            } else if (type === 'lose') {
-                modalTitle.textContent = "ПОРАЖЕНИЕ 💀";
-                modalTitle.className = "modal-title lose-text";
-                playSound('lose');
-            } else {
-                modalTitle.textContent = "НИЧЬЯ 🤝";
-                modalTitle.className = "modal-title draw-text";
-                playSound('draw');
-            }
-        }
-
-        function checkResult(player) {
-            let roundWon = false;
-            let winningCells = [];
-
-            for (let i = 0; i < winningConditions.length; i++) {
-                const [a, b, c] = winningConditions[i];
-                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
-                    roundWon = true;
-                    winningCells = [a, b, c];
-                    break;
-                }
-            }
-
-            if (roundWon) {
-                gameActive = false;
-                statusElement.textContent = player === 'X' ? "Ты победил! 🎉" : "Бот победил! 🤖";
-                statusElement.style.color = player === 'X' ? "#22c55e" : "#f43f5e";
-                
-                winningCells.forEach(idx => {
-                    boardElement.querySelector(`[data-index="${idx}"]`).classList.add('win');
-                });
-                
-                if (!isGameRated) {
-                    if (player === 'X') {
-                        playerData.wins++;
-                        let eloGain = currentDifficulty === 'easy' ? 10 : currentDifficulty === 'medium' ? 25 : 50;
-                        playerData.elo += eloGain;
-                        showModal('win');
-                    } else {
-                        playerData.losses++;
-                        playerData.elo = Math.max(0, playerData.elo - 15);
-                        showModal('lose');
-                    }
-                    saveData();
-                    isGameRated = true;
-                }
-                return;
-            }
-
-            if (!board.includes('')) {
-                gameActive = false;
-                statusElement.textContent = "Ничья! 🤝";
-                statusElement.style.color = "#94a3b8";
-                if (!isGameRated) {
-                    showModal('draw');
-                    isGameRated = true;
-                }
-                return;
-            }
-
-            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-            if (currentPlayer === 'X') {
-                statusElement.textContent = "Твой ход (X)";
-                statusElement.style.color = "#94a3b8";
-            }
-        }
-
-        function botMove() {
-            if (!gameActive) return;
-            let move = null;
-
-            if (currentDifficulty === 'easy') {
-                const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
-                move = freeCells[Math.floor(Math.random() * freeCells.length)];
-            } 
-            else if (currentDifficulty === 'medium') {
-                move = findBestMove('O') ?? findBestMove('X');
-                if (move === null && board[4] === '') move = 4;
-                if (move === null) {
-                    const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
-                    move = freeCells[Math.floor(Math.random() * freeCells.length)];
-                }
-            } 
-            else {
-                move = minimax(board, 'O').index;
-            }
-
-            if (move !== null && move !== undefined) {
-                makeMove(move, 'O');
-                if (gameActive) {
-                    statusElement.textContent = "Твой ход (X)";
-                    statusElement.style.color = "#94a3b8";
-                }
-            }
-        }
-
-        function findBestMove(player) {
-            for (let i = 0; i < winningConditions.length; i++) {
-                const [a, b, c] = winningConditions[i];
-                if (board[a] === player && board[b] === player && board[c] === '') return c;
-                if (board[a] === player && board[c] === player && board[b] === '') return b;
-                if (board[b] === player && board[c] === player && board[a] === '') return a;
-            }
-            return null;
-        }
-
-        function minimax(newBoard, player) {
-            const availSpots = newBoard.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
-
-            if (checkWin(newBoard, 'X')) return { score: -10 };
-            if (checkWin(newBoard, 'O')) return { score: 10 };
-            if (availSpots.length === 0) return { score: 0 };
-
-            const moves = [];
-            for (let i = 0; i < availSpots.length; i++) {
-                const move = {};
-                move.index = availSpots[i];
-                newBoard[availSpots[i]] = player;
-
-                if (player === 'O') {
-                    const result = minimax(newBoard, 'X');
-                    move.score = result.score;
-                } else {
-                    const result = minimax(newBoard, 'O');
-                    move.score = result.score;
-                }
-
-                newBoard[availSpots[i]] = '';
-                moves.push(move);
-            }
-
-            let bestMove = 0;
-            if (player === 'O') {
-                let bestScore = -Infinity;
-                for (let i = 0; i < moves.length; i++) {
-                    if (moves[i].score > bestScore) {
-                        bestScore = moves[i].score;
-                        bestMove = i;
-                    }
-                }
-            } else {
-                let bestScore = Infinity;
-                for (let i = 0; i < moves.length; i++) {
-                    if (moves[i].score < bestScore) {
-                        bestScore = moves[i].score;
-                        bestMove = i;
-                    }
-                }
-            }
-            return moves[bestMove];
-        }
-
-        function checkWin(board, player) {
-            for (let i = 0; i < winningConditions.length; i++) {
-                const [a, b, c] = winningConditions[i];
-                if (board[a] === player && board[b] === player && board[c] === player) return true;
-            }
-            return false;
-        }
-
-        function restartGame() {
-            board = ['', '', '', '', '', '', '', '', ''];
-            currentPlayer = 'X';
-            gameActive = true;
-            isGameRated = false;
-            resultModal.classList.remove('show'); // Закрываем модалку
-            statusElement.textContent = "Твой ход (X)";
-            statusElement.style.color = "#94a3b8";
-            createBoard();
-        }
-
-        restartBtn.addEventListener('click', restartGame);
-        modalPlayAgain.addEventListener('click', restartGame);
-        
-        loadData();
-    </script>
-</body>
-</html>
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.connect(gainNode); gainNode.connect(audioCtx.destination);
+                if (type === 'win') {
+                    oscillator.type = 'square';
+                    oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
+                    oscillator.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.2);
+                    gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    oscillator.start(); oscillator.stop(audioCtx.currentTime + 0.5);
+                } else if (type === 'lose') {
+                    oscillator.type = 'sawtooth';
+                    oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.5);
+                    gainNode.gain.setValue
