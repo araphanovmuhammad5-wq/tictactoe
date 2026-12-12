@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Крестики-Нолики PRO</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Переменная для смены обоев */
+        :root {
+            --bg-image: linear-gradient(135deg, #0f172a, #1e1b4b);
+        }
+
+        body {
+            background: var(--bg-image);
+            background-size: cover;
+            background-position: center;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            overflow: hidden;
+            transition: background 0.5s ease;
+        }
+
+        /* --- ГЛАВНОЕ МЕНЮ --- */
+        #main-menu {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
+            width: 90%;
+            max-width: 400px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: #38bdf8;
+            text-shadow: 0 0 15px rgba(56, 189, 248, 0.7);
+            text-align: center;
+        }
+
+        .menu-group {
+            width: 100%;
+            margin-bottom: 20px;
+        }
+
+        .menu-group label {
+            display: block;
+            font-size: 1rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        select, .wallpaper-btn {
+            width: 100%;
+            padding: 12px;
+            background: #1e293b;
+            color: #fff;
+            border: 2px solid #334155;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.2s;
+        }
+
+        select:focus, .wallpaper-btn:hover {
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+        }
+
+        .wallpaper-options {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .wallpaper-btn {
+            flex: 1;
+            text-align: center;
+            font-size: 0.9rem;
+            padding: 8px;
+        }
+
+        .play-btn {
+            margin-top: 20px;
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0f172a;
+            background: #38bdf8;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.6);
+            transition: all 0.2s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .play-btn:hover {
+            background: #0ea5e9;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px rgba(56, 189, 248, 0.8);
+        }
+
+        /* --- ИГРОВОЙ ЭКРАН --- */
+        #game-screen {
+            display: none; /* Скрыто по умолчанию */
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 350px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: #94a3b8;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 5px 10px;
+            transition: color 0.2s;
+        }
+
+        .back-btn:hover { color: #fff; }
+
+        .status {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            transition: color 0.3s;
+            text-align: center;
+        }
+
+        .board {
+            display: grid;
+            grid-template-columns: repeat(3, 100px);
+            grid-template-rows: repeat(3, 100px);
+            gap: 10px;
+            background: rgba(30, 41, 59, 0.8);
+            padding: 15px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .cell {
+            background: #334155;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            user-select: none;
+        }
+
+        .cell:hover { background: #475569; transform: scale(0.95); }
+
+        .cell.x { color: #f43f5e; text-shadow: 0 0 15px rgba(244, 63, 94, 0.6); }
+        .cell.o { color: #38bdf8; text-shadow: 0 0 15px rgba(56, 189, 248, 0.6); }
+
+        .cell.marked { animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+
+        @keyframes popIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .cell.win {
+            background: #22c55e !important;
+            color: #fff !important;
+            text-shadow: 0 0 10px #fff;
+            animation: pulseWin 1s infinite alternate;
+        }
+
+        @keyframes pulseWin {
+            from { box-shadow: 0 0 10px #22c55e; }
+            to { box-shadow: 0 0 30px #22c55e; }
+        }
+
+        .restart-btn {
+            margin-top: 30px;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #0f172a;
+            background: #38bdf8;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+            transition: all 0.2s;
+        }
+
+        .restart-btn:hover { background: #0ea5e9; transform: translateY(-2px); }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 400px) {
+            .board {
+                grid-template-columns: repeat(3, 80px);
+                grid-template-rows: repeat(3, 80px);
+                gap: 8px;
+                padding: 10px;
+            }
+            .cell { font-size: 3rem; border-radius: 8px; }
+            h1 { font-size: 2rem; }
+            #main-menu { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ГЛАВНОЕ МЕНЮ -->
+    <div id="main-menu">
+        <h1>Крестики-Нолики PRO</h1>
+        
+        <div class="menu-group">
+            <label>Сложность бота</label>
+            <select id="difficulty-select">
+                <option value="easy">Лёгкая (Новичок)</option>
+                <option value="medium" selected>Средняя (Любитель)</option>
+                <option value="hard">Сложная (Непобедимый)</option>
+            </select>
+        </div>
+
+        <div class="menu-group">
+            <label>Обои</label>
+            <div class="wallpaper-options">
+                <button class="wallpaper-btn" onclick="changeWallpaper('default')">Тёмный космос</button>
+                <button class="wallpaper-btn" onclick="changeWallpaper('neon')">Неон</button>
+                <button class="wallpaper-btn" onclick="changeWallpaper('nature')">Природа</button>
+            </div>
+        </div>
+
+        <button class="play-btn" id="play-btn">Играть</button>
+    </div>
+
+    <!-- ЭКРАН ИГРЫ -->
+    <div id="game-screen">
+        <div class="header">
+            <button class="back-btn" id="back-btn">← В меню</button>
+            <div class="status" id="status">Твой ход (X)</div>
+        </div>
+
+        <div class="board" id="board"></div>
+
+        <button class="restart-btn" id="restart">Начать заново</button>
+    </div>
+
+    <script>
+        // --- ЛОГИКА МЕНЮ ---
+        const mainMenu = document.getElementById('main-menu');
+        const gameScreen = document.getElementById('game-screen');
+        const playBtn = document.getElementById('play-btn');
+        const backBtn = document.getElementById('back-btn');
+        const difficultySelect = document.getElementById('difficulty-select');
+
+        let currentDifficulty = 'medium';
+
+        // Смена обоев
+        function changeWallpaper(type) {
+            const root = document.documentElement;
+            if (type === 'default') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #0f172a, #1e1b4b)');
+            if (type === 'neon') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #2e1065, #9d174d)');
+            if (type === 'nature') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #064e3b, #065f46)');
+        }
+
+        // Переход в игру
+        playBtn.addEventListener('click', () => {
+            currentDifficulty = difficultySelect.value;
+            mainMenu.style.display = 'none';
+            gameScreen.style.display = 'flex';
+            restartGame();
+        });
+
+        // Возврат в меню
+        backBtn.addEventListener('click', () => {
+            gameScreen.style.display = 'none';
+            mainMenu.style.display = 'flex';
+        });
+
+
+        // --- ЛОГИКА ИГРЫ ---
+        const boardElement = document.getElementById('board');
+        const statusElement = document.getElementById('status');
+        const restartBtn = document.getElementById('restart');
+        
+        let board = ['', '', '', '', '', '', '', '', ''];
+        let currentPlayer = 'X';
+        let gameActive = true;
+        
+        const winningConditions = [
+            [0, 1, 2], [3, 4, 5], [6, 7, 8],
+            [0, 3, 6], [1, 4, 7], [2, 5, 8],
+            [0, 4, 8], [2, 4, 6]
+        ];
+
+        function createBoard() {
+            boardElement.innerHTML = '';
+            board.forEach((cell, index) => {
+                const cellElement = document.createElement('div');
+                cellElement.classList.add('cell');
+                cellElement.dataset.index = index;
+                cellElement.addEventListener('click', handleCellClick);
+                boardElement.appendChild(cellElement);
+            });
+        }
+
+        function handleCellClick(e) {
+            const cellElement = e.target;
+            const index = parseInt(cellElement.dataset.index);
+
+            if (board[index] !== '' || !gameActive || currentPlayer !== 'X') return;
+
+            makeMove(index, 'X');
+            
+            if (gameActive) {
+                statusElement.textContent = "Ход бота...";
+                setTimeout(botMove, 300); // Небольшая задержка для реалистичности
+            }
+        }
+
+        function makeMove(index, player) {
+            board[index] = player;
+            const cellElement = boardElement.querySelector(`[data-index="${index}"]`);
+            cellElement.textContent = player;
+            cellElement.classList.add(player.toLowerCase(), 'marked');
+            cellElement.style.cursor = 'default';
+
+            checkResult(player);
+        }
+
+        function checkResult(player) {
+            let roundWon = false;
+            let winningCells = [];
+
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                if (board[a] && board[a] === board[b] && board[a] === board[c]) {
+                    roundWon = true;
+                    winningCells = [a, b, c];
+                    break;
+                }
+            }
+
+            if (roundWon) {
+                gameActive = false;
+                statusElement.textContent = player === 'X' ? "Ты победил! 🎉" : "Бот победил! 🤖";
+                statusElement.style.color = player === 'X' ? "#22c55e" : "#f43f5e";
+                winningCells.forEach(idx => {
+                    boardElement.querySelector(`[data-index="${idx}"]`).classList.add('win');
+                });
+                return;
+            }
+
+            if (!board.includes('')) {
+                gameActive = false;
+                statusElement.textContent = "Ничья! 🤝";
+                statusElement.style.color = "#94a3b8";
+                return;
+            }
+
+            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
+            if (currentPlayer === 'X') {
+                statusElement.textContent = "Твой ход (X)";
+                statusElement.style.color = "#94a3b8";
+            }
+        }
+
+        function botMove() {
+            if (!gameActive) return;
+            let move = null;
+
+            if (currentDifficulty === 'easy') {
+                // Лёгкий: просто случайный ход
+                const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+                move = freeCells[Math.floor(Math.random() * freeCells.length)];
+            } 
+            else if (currentDifficulty === 'medium') {
+                // Средний: пытается выиграть или блокировать
+                move = findBestMove('O') ?? findBestMove('X');
+                if (move === null && board[4] === '') move = 4;
+                if (move === null) {
+                    const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+                    move = freeCells[Math.floor(Math.random() * freeCells.length)];
+                }
+            } 
+            else {
+                // Сложный (Непобедимый): использует алгоритм Минимакс
+                move = minimax(board, 'O').index;
+            }
+
+            if (move !== null && move !== undefined) {
+                makeMove(move, 'O');
+                if (gameActive) {
+                    statusElement.textContent = "Твой ход (X)";
+                    statusElement.style.color = "#94a3b8";
+                }
+            }
+        }
+
+        function findBestMove(player) {
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                if (board[a] === player && board[b] === player && board[c] === '') return c;
+                if (board[a] === player && board[c] === player && board[b] === '') return b;
+                if (board[b] === player && board[c] === player && board[a] === '') return a;
+            }
+            return null;
+        }
+
+        // Алгоритм Минимакс для сложного бота
+        function minimax(newBoard, player) {
+            const availSpots = newBoard.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+
+            if (checkWin(newBoard, 'X')) return { score: -10 };
+            if (checkWin(newBoard, 'O')) return { score: 10 };
+            if (availSpots.length === 0) return { score: 0 };
+
+            const moves = [];
+            for (let i = 0; i < availSpots.length; i++) {
+                const move = {};
+                move.index = availSpots[i];
+                newBoard[availSpots[i]] = player;
+
+                if (player === 'O') {
+                    const result = minimax(newBoard, 'X');
+                    move.score = result.score;
+                } else {
+                    const result = minimax(newBoard, 'O');
+                    move.score = result.score;
+                }
+
+                newBoard[availSpots[i]] = '';
+                moves.push(move);
+            }
+
+            let bestMove = 0;
+            if (player === 'O') {
+                let bestScore = -Infinity;
+                for (let i = 0; i < moves.length; i++) {
+                    if (moves[i].score > bestScore) {
+                        bestScore = moves[i].score;
+                        bestMove = i;
+                    }
+                }
+            } else {
+                let bestScore = Infinity;
+                for (let i = 0; i < moves.length; i++) {
+                    if (moves[i].score < bestScore) {
+                        bestScore = moves[i].score;
+                        bestMove = i;
+                    }
+                }
+            }
+            return moves[bestMove];
+        }
+
+        function checkWin(board, player) {
+            for (let i = 0; i < winningConditions.length; i++) {
+                const [a, b, c] = winningConditions[i];
+                if (board[a] === player && board[b] === player && board[c] === player) return true;
+            }
+            return false;
+        }
+
+        function restartGame() {
+            board = ['', '', '', '', '', '', '', '', ''];
+            currentPlayer = 'X';
+            gameActive = true;
+            statusElement.textContent = "Твой ход (X)";
+            statusElement.style.color = "#94a3b8";
+            createBoard();
+        }
+
+        restartBtn.addEventListener('click', restartGame);
+    </script>
+</body>
+</html>
