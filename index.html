@@ -8,12 +8,31 @@
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; -webkit-tap-highlight-color: transparent; }
         :root { --bg-image: linear-gradient(135deg, #0f172a, #1e1b4b); }
         body { background: var(--bg-image); background-size: cover; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 100vh; overflow-x: hidden; transition: background 0.5s; padding: 20px 0; }
+        
         #main-menu { display: flex; flex-direction: column; align-items: center; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); padding: 25px; border-radius: 20px; border: 2px solid #38bdf8; box-shadow: 0 0 30px rgba(56, 189, 248, 0.3); width: 95%; max-width: 420px; animation: fadeIn 0.5s ease; margin: auto; }
         h1 { font-size: 2rem; margin-bottom: 15px; text-transform: uppercase; color: #38bdf8; text-shadow: 0 0 15px rgba(56, 189, 248, 0.7); text-align: center; }
+        
+        /* --- ОГОНЁК (СТРИК) --- */
+        .streak-box {
+            display: flex; align-items: center; justify-content: center; gap: 10px;
+            background: rgba(255, 69, 0, 0.2); border: 2px solid #ff4500;
+            padding: 10px 20px; border-radius: 30px; margin-bottom: 15px;
+            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
+            animation: pulseFire 2s infinite alternate;
+        }
+        .streak-fire { font-size: 2rem; }
+        .streak-text { font-size: 1.5rem; font-weight: bold; color: #ffa500; }
+        
+        @keyframes pulseFire {
+            from { box-shadow: 0 0 10px rgba(255, 69, 0, 0.5); }
+            to { box-shadow: 0 0 25px rgba(255, 69, 0, 0.9); }
+        }
+
         .profile-box { width: 100%; background: #1e293b; border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #334155; }
         .profile-info h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 4px; }
         .profile-info p { font-size: 0.85rem; color: #94a3b8; }
         .elo-badge { background: #0ea5e9; color: #fff; padding: 8px 12px; border-radius: 20px; font-weight: bold; }
+        
         .menu-group { width: 100%; margin-bottom: 12px; }
         .menu-group label { display: block; font-size: 0.85rem; color: #94a3b8; margin-bottom: 6px; }
         select { width: 100%; padding: 10px; background: #1e293b; color: #fff; border: 2px solid #334155; border-radius: 10px; font-size: 0.95rem; cursor: pointer; outline: none; }
@@ -26,19 +45,30 @@
         .quest-btn { background: #10b981; color: #fff; }
         .play-btn { width: 100%; padding: 15px; font-size: 1.3rem; font-weight: bold; color: #0f172a; background: #38bdf8; border: none; border-radius: 12px; cursor: pointer; transition: 0.2s; margin-top: 10px; text-transform: uppercase; }
         .play-btn:hover, .action-btn:hover { transform: scale(1.02); filter: brightness(1.1); }
+        
         #game-screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 400px; }
         .header { display: flex; justify-content: space-between; width: 100%; margin-bottom: 20px; align-items: center; }
         .back-btn { background: transparent; color: #94a3b8; border: none; cursor: pointer; }
         .status { font-size: 1.1rem; color: #94a3b8; }
-        .board { display: grid; grid-template-columns: repeat(3, 90px); grid-template-rows: repeat(3, 90px); gap: 10px; background: rgba(30, 41, 59, 0.8); padding: 15px; border-radius: 20px; }
+        
+        .board-bg-toggle { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid #475569; padding: 5px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer; margin-bottom: 10px; transition: 0.2s; }
+        .board-bg-toggle:hover { background: rgba(255,255,255,0.2); }
+
+        .board { display: grid; grid-template-columns: repeat(3, 90px); grid-template-rows: repeat(3, 90px); gap: 10px; background: rgba(30, 41, 59, 0.8); padding: 15px; border-radius: 20px; transition: background 0.3s, box-shadow 0.3s; }
+        .board.neon { background: rgba(46, 16, 101, 0.9); box-shadow: 0 0 30px #a855f7; }
+        .board.wood { background: #78350f; border: 4px solid #451a03; box-shadow: inset 0 0 20px rgba(0,0,0,0.5); }
+
         .cell { background: #334155; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-weight: bold; cursor: pointer; transition: 0.2s; user-select: none; }
-        .cell:hover { background: #475569; transform: scale(0.95); }
+        .board.neon .cell { background: #1e1b4b; border: 1px solid #a855f7; }
+        .board.wood .cell { background: #b45309; border: 2px solid #78350f; }
+        
+        .cell:hover { filter: brightness(1.2); transform: scale(0.95); }
         .cell.marked { animation: popIn 0.3s; }
         .cell.win { background: #22c55e !important; color: #fff !important; }
         @keyframes popIn { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+        
         .restart-btn { margin-top: 25px; padding: 12px 30px; font-size: 1rem; font-weight: bold; color: #0f172a; background: #38bdf8; border: none; border-radius: 10px; cursor: pointer; }
         
-        /* --- СТИЛИ ДЛЯ МОДАЛЬНЫХ ОКОН --- */
         .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); display: flex; justify-content: center; align-items: center; z-index: 100; padding: 20px; opacity: 0; visibility: hidden; transition: 0.3s; }
         .modal-overlay.show { opacity: 1; visibility: visible; }
         .modal-content { background: #1e293b; padding: 25px; border-radius: 20px; text-align: center; border: 2px solid #38bdf8; max-width: 90%; width: 380px; max-height: 80vh; display: flex; flex-direction: column; }
@@ -48,7 +78,6 @@
         .draw-text { color: #94a3b8; }
         .modal-btn { padding: 12px 20px; font-size: 1rem; font-weight: bold; color: #0f172a; background: #38bdf8; border: none; border-radius: 10px; cursor: pointer; margin-top: 15px; }
         
-        /* --- СТИЛИ ДЛЯ МАГАЗИНА --- */
         .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 10px; overflow-y: auto; flex-grow: 1; }
         .shop-item { background: #334155; padding: 10px; border-radius: 10px; text-align: center; cursor: pointer; border: 2px solid transparent; }
         .shop-item.bought { border-color: #22c55e; }
@@ -58,7 +87,6 @@
         .style-fire.x { color: #ff4500; } .style-fire.o { color: #ffa500; }
         .style-cosmos.x { color: #a855f7; } .style-cosmos.o { color: #2dd4bf; }
         
-        /* --- СТИЛИ ДЛЯ ЗАДАНИЙ --- */
         .quest-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px; overflow-y: auto; flex-grow: 1; }
         .quest-item { background: #334155; padding: 15px; border-radius: 10px; text-align: left; border-left: 4px solid #10b981; }
         .quest-item.completed { border-left-color: #22c55e; opacity: 0.7; }
@@ -76,6 +104,13 @@
 <body>
     <div id="main-menu">
         <h1>Крестики-Нолики PRO</h1>
+        
+        <!-- ОГОНЁК (СТРИК) -->
+        <div class="streak-box" id="streak-box" style="display: none;">
+            <span class="streak-fire">🔥</span>
+            <span class="streak-text" id="streak-count">0</span>
+        </div>
+
         <div class="profile-box">
             <div class="profile-info"><h3 id="rank-title">Новичок</h3><p>🏆 Победы: <span id="win-count">0</span> | 💀 Поражения: <span id="lose-count">0</span></p></div>
             <div class="elo-badge" id="elo-display">0 ELO</div>
@@ -87,7 +122,10 @@
     </div>
     <div id="game-screen">
         <div class="header"><button class="back-btn" id="back-btn">← В меню</button><div class="status" id="status">Твой ход (X)</div></div>
+        
+        <button class="board-bg-toggle" id="toggle-board-bg">🎨 Сменить фон доски</button>
         <div class="board" id="board"></div>
+        
         <button class="restart-btn" id="restart">Начать заново</button>
     </div>
     <div class="modal-overlay" id="result-modal"><div class="modal-content"><h2 class="modal-title" id="modal-title-text">ПОБЕДА!</h2><button class="modal-btn" id="modal-play-again">Играть снова</button></div></div>
@@ -104,9 +142,9 @@
             { id: 'draw', title: 'Миротворец', desc: 'Сделай {n} ничьих', baseN: [1, 2], reward: 25 }
         ];
         
-        let playerData = { elo: 0, wins: 0, losses: 0, difficulty: 'medium', lastDaily: null, unlockedSkins: ['default'], currentSkin: 'default', questDate: null, quests: [], stats: { wins: 0, plays: 0, winStreak: 0, hardWins: 0, draws: 0 } };
+        // Добавлены поля для стрика: streak (кол-во дней) и lastStreakDate (последняя дата входа)
+        let playerData = { elo: 0, wins: 0, losses: 0, difficulty: 'medium', lastDaily: null, unlockedSkins: ['default'], currentSkin: 'default', questDate: null, quests: [], stats: { wins: 0, plays: 0, winStreak: 0, hardWins: 0, draws: 0 }, streak: 0, lastStreakDate: null };
         
-        // Скины теперь содержат символы для отображения на доске
         const SKINS = { 
             'default': { name: 'Классика', price: 0, p1: 'X', p2: 'O' }, 
             'fire': { name: 'Огонь и Лёд', price: 200, p1: '🔥', p2: '❄️' }, 
@@ -129,29 +167,67 @@
         }
         
         function loadData() {
-            const saved = localStorage.getItem('tictactoe_data_v3');
+            const saved = localStorage.getItem('tictactoe_data_v4'); // Обновил версию данных
             if (saved) { playerData = { ...playerData, ...JSON.parse(saved) }; if(!playerData.quests) playerData.quests = []; }
-            checkDailyReward(); getDailyQuests(); updateUI();
+            updateStreak(); // Проверяем стрик
+            getDailyQuests(); 
+            updateUI();
         }
         
-        function saveData() { localStorage.setItem('tictactoe_data_v3', JSON.stringify(playerData)); updateUI(); }
+        function saveData() { localStorage.setItem('tictactoe_data_v4', JSON.stringify(playerData)); updateUI(); }
         
-        function checkDailyReward() {
-            const today = new Date().toDateString();
-            if (playerData.lastDaily !== today) { playerData.elo += 50; playerData.lastDaily = today; saveData(); setTimeout(() => showToast("+50 ELO за ежедневный вход!"), 1000); }
+        // --- ЛОГИКА ОГОНЬКА (СТРИКА) ---
+        function updateStreak() {
+            const today = new Date();
+            const todayStr = today.toDateString();
+            
+            if (!playerData.lastStreakDate) {
+                // Первый заход
+                playerData.streak = 1;
+                playerData.lastStreakDate = todayStr;
+            } else {
+                const lastDate = new Date(playerData.lastStreakDate);
+                const diffTime = Math.abs(today - lastDate);
+                const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                
+                if (diffDays === 1) {
+                    // Зашел на следующий день
+                    playerData.streak++;
+                    playerData.lastStreakDate = todayStr;
+                    // Даем бонус за стрик
+                    if (playerData.streak === 3) { playerData.elo += 100; setTimeout(() => showToast("🔥 Стрик 3 дня! +100 ELO"), 1500); }
+                    if (playerData.streak === 7) { playerData.elo += 300; setTimeout(() => showToast("🔥 Стрик 7 дней! +300 ELO"), 1500); }
+                } else if (diffDays > 1) {
+                    // Пропустил день - сбрасываем
+                    playerData.streak = 1;
+                    playerData.lastStreakDate = todayStr;
+                }
+                // Если diffDays === 0, значит зашел сегодня еще раз, ничего не меняем.
+            }
+            saveData();
         }
-        
-        function showToast(message) { const t = document.getElementById('toast'); t.textContent = message; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
-        function getRank(elo) { if (elo < 100) return "Новичок"; if (elo < 300) return "Бронза"; if (elo < 600) return "Серебро"; if (elo < 1000) return "Золото"; if (elo < 1500) return "Платина"; return "Грандмастер"; }
-        
+
         function updateUI() { 
             document.getElementById('elo-display').textContent = `${playerData.elo} ELO`; 
             document.getElementById('rank-title').textContent = getRank(playerData.elo); 
             document.getElementById('win-count').textContent = playerData.wins; 
             document.getElementById('lose-count').textContent = playerData.losses; 
+            
+            // Отображение огонька
+            const streakBox = document.getElementById('streak-box');
+            if (playerData.streak > 0) {
+                streakBox.style.display = 'flex';
+                document.getElementById('streak-count').textContent = playerData.streak;
+            }
+        }
+        
+        function checkDailyReward() { // Эта функция больше не нужна, так как стрик дает награды
         }
 
-        const mainMenu = document.getElementById('main-menu'), gameScreen = document.getElementById('game-screen'), playBtn = document.getElementById('play-btn'), backBtn = document.getElementById('back-btn'), difficultySelect = document.getElementById('difficulty-select'), resultModal = document.getElementById('result-modal'), modalTitle = document.getElementById('modal-title-text'), modalPlayAgain = document.getElementById('modal-play-again'), shopModal = document.getElementById('shop-modal'), openShopBtn = document.getElementById('open-shop-btn'), closeShopBtn = document.getElementById('close-shop-btn'), shopGrid = document.getElementById('shop-grid'), questsModal = document.getElementById('quests-modal'), openQuestsBtn = document.getElementById('open-quests-btn'), closeQuestsBtn = document.getElementById('close-quests-btn'), questListEl = document.getElementById('quest-list');
+        function showToast(message) { const t = document.getElementById('toast'); t.textContent = message; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
+        function getRank(elo) { if (elo < 100) return "Новичок"; if (elo < 300) return "Бронза"; if (elo < 600) return "Серебро"; if (elo < 1000) return "Золото"; if (elo < 1500) return "Платина"; return "Грандмастер"; }
+
+        const mainMenu = document.getElementById('main-menu'), gameScreen = document.getElementById('game-screen'), playBtn = document.getElementById('play-btn'), backBtn = document.getElementById('back-btn'), difficultySelect = document.getElementById('difficulty-select'), resultModal = document.getElementById('result-modal'), modalTitle = document.getElementById('modal-title-text'), modalPlayAgain = document.getElementById('modal-play-again'), shopModal = document.getElementById('shop-modal'), openShopBtn = document.getElementById('open-shop-btn'), closeShopBtn = document.getElementById('close-shop-btn'), shopGrid = document.getElementById('shop-grid'), questsModal = document.getElementById('quests-modal'), openQuestsBtn = document.getElementById('open-quests-btn'), closeQuestsBtn = document.getElementById('close-quests-btn'), questListEl = document.getElementById('quest-list'), toggleBoardBgBtn = document.getElementById('toggle-board-bg'), boardElement = document.getElementById('board');
         let currentDifficulty = 'medium';
 
         function changeWallpaper(type) {
@@ -161,12 +237,19 @@
             if (type === 'nature') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #064e3b, #065f46)');
         }
         
+        // --- СМЕНА ФОНА ДОСКИ ---
+        let boardBgIndex = 0;
+        const boardBgs = ['', 'neon', 'wood'];
+        toggleBoardBgBtn.onclick = () => {
+            boardBgIndex = (boardBgIndex + 1) % boardBgs.length;
+            boardElement.className = `board ${boardBgs[boardBgIndex]}`;
+        };
+
         function renderShop() {
             shopGrid.innerHTML = '';
             for (const [key, skin] of Object.entries(SKINS)) {
                 const isBought = playerData.unlockedSkins.includes(key), isSelected = playerData.currentSkin === key, canAfford = playerData.elo >= skin.price;
                 const el = document.createElement('div'); el.className = `shop-item ${isBought ? 'bought' : (canAfford ? '' : 'shop-item-locked')} ${isSelected ? 'selected' : ''}`;
-                // В магазине тоже показываем символы
                 el.innerHTML = `<div style="font-size:2rem;margin-bottom:5px;" class="style-${key}"><span class="x">${skin.p1}</span> <span class="o">${skin.p2}</span></div><div style="font-size:0.9rem;font-weight:bold;">${skin.name}</div><div style="font-size:0.8rem;color:#aaa;margin-top:5px;">${isSelected ? 'Выбран' : (isBought ? 'Выбрать' : `${skin.price} ELO`)}</div>`;
                 el.onclick = () => {
                     if (isBought) { playerData.currentSkin = key; saveData(); renderShop(); restartGame(); }
@@ -206,7 +289,7 @@
         openQuestsBtn.onclick = () => { renderQuests(); questsModal.classList.add('show'); };
         closeQuestsBtn.onclick = () => questsModal.classList.remove('show');
 
-        const boardElement = document.getElementById('board'), statusElement = document.getElementById('status'), restartBtn = document.getElementById('restart');
+        const statusElement = document.getElementById('status'), restartBtn = document.getElementById('restart');
         let board = ['', '', '', '', '', '', '', '', ''], currentPlayer = 'X', gameActive = true, isGameRated = false;
         const winningConditions = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 
@@ -228,11 +311,8 @@
         function makeMove(index, player) {
             board[index] = player; 
             const cellElement = boardElement.querySelector(`[data-index="${index}"]`);
-            
-            // БЕРЕМ СИМВОЛ ИЗ ТЕКУЩЕГО СКИНА
             const skin = SKINS[playerData.currentSkin];
             const symbol = (player === 'X') ? skin.p1 : skin.p2;
-            
             cellElement.textContent = symbol; 
             cellElement.className = `cell style-${playerData.currentSkin} ${player.toLowerCase()} marked`; 
             cellElement.style.cursor = 'default'; 
@@ -280,68 +360,4 @@
             }
             if (!board.includes('')) {
                 gameActive = false; statusElement.textContent = "Ничья! 🤝";
-                if (!isGameRated) { playerData.stats.draws++; showModal('draw'); updateQuestProgress('draw'); updateQuestProgress('play'); saveData(); isGameRated = true; }
-                return;
-            }
-            currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-            if (currentPlayer === 'X') statusElement.textContent = "Твой ход (X)";
-        }
-        
-        function botMove() {
-            if (!gameActive) return; let move = null;
-            if (currentDifficulty === 'easy') {
-                const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
-                move = freeCells[Math.floor(Math.random() * freeCells.length)];
-            } else if (currentDifficulty === 'medium') {
-                move = findBestMove('O') ?? findBestMove('X');
-                if (move === null && board[4] === '') move = 4;
-                if (move === null) { const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null); move = freeCells[Math.floor(Math.random() * freeCells.length)]; }
-            } else { move = minimax(board, 'O').index; }
-            if (move !== null && move !== undefined) { makeMove(move, 'O'); if (gameActive) statusElement.textContent = "Твой ход (X)"; }
-        }
-        
-        function findBestMove(player) {
-            for (let i = 0; i < winningConditions.length; i++) {
-                const [a, b, c] = winningConditions[i];
-                if (board[a] === player && board[b] === player && board[c] === '') return c;
-                if (board[a] === player && board[c] === player && board[b] === '') return b;
-                if (board[b] === player && board[c] === player && board[a] === '') return a;
-            } return null;
-        }
-        
-        function minimax(newBoard, player) {
-            const availSpots = newBoard.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
-            if (checkWin(newBoard, 'X')) return { score: -10 };
-            if (checkWin(newBoard, 'O')) return { score: 10 };
-            if (availSpots.length === 0) return { score: 0 };
-            const moves = [];
-            for (let i = 0; i < availSpots.length; i++) {
-                const move = {}; move.index = availSpots[i]; newBoard[availSpots[i]] = player;
-                if (player === 'O') { move.score = minimax(newBoard, 'X').score; } else { move.score = minimax(newBoard, 'O').score; }
-                newBoard[availSpots[i]] = ''; moves.push(move);
-            }
-            let bestMove = 0;
-            if (player === 'O') { let bestScore = -Infinity; for (let i = 0; i < moves.length; i++) { if (moves[i].score > bestScore) { bestScore = moves[i].score; bestMove = i; } } }
-            else { let bestScore = Infinity; for (let i = 0; i < moves.length; i++) { if (moves[i].score < bestScore) { bestScore = moves[i].score; bestMove = i; } } }
-            return moves[bestMove];
-        }
-        
-        function checkWin(board, player) {
-            for (let i = 0; i < winningConditions.length; i++) { const [a, b, c] = winningConditions[i]; if (board[a] === player && board[b] === player && board[c] === player) return true; }
-            return false;
-        }
-        
-        function restartGame() {
-            board = ['', '', '', '', '', '', '', '', '']; currentPlayer = 'X'; gameActive = true; isGameRated = false;
-            resultModal.classList.remove('show'); statusElement.textContent = "Твой ход (X)"; createBoard();
-        }
-        
-        playBtn.addEventListener('click', () => { currentDifficulty = difficultySelect.value; mainMenu.style.display = 'none'; gameScreen.style.display = 'flex'; restartGame(); });
-        backBtn.addEventListener('click', () => { gameScreen.style.display = 'none'; mainMenu.style.display = 'flex'; resultModal.classList.remove('show'); });
-        restartBtn.addEventListener('click', restartGame);
-        modalPlayAgain.addEventListener('click', restartGame);
-        
-        loadData();
-    </script>
-</body>
-</html>
+                if (!isGameRated) {
