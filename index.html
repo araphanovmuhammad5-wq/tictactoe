@@ -13,7 +13,6 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        /* Переменная для смены обоев */
         :root {
             --bg-image: linear-gradient(135deg, #0f172a, #1e1b4b);
         }
@@ -39,7 +38,7 @@
             align-items: center;
             background: rgba(15, 23, 42, 0.85);
             backdrop-filter: blur(10px);
-            padding: 40px;
+            padding: 30px;
             border-radius: 20px;
             border: 2px solid #38bdf8;
             box-shadow: 0 0 30px rgba(56, 189, 248, 0.3);
@@ -49,23 +48,49 @@
         }
 
         h1 {
-            font-size: 2.5rem;
-            margin-bottom: 30px;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
             text-transform: uppercase;
-            letter-spacing: 3px;
+            letter-spacing: 2px;
             color: #38bdf8;
             text-shadow: 0 0 15px rgba(56, 189, 248, 0.7);
             text-align: center;
         }
 
+        /* Блок профиля (Эло) */
+        .profile-box {
+            width: 100%;
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #334155;
+        }
+
+        .profile-info h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 4px; }
+        .profile-info p { font-size: 0.9rem; color: #94a3b8; }
+        
+        .elo-badge {
+            background: #0ea5e9;
+            color: #fff;
+            padding: 8px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 0 10px rgba(14, 165, 233, 0.5);
+        }
+
         .menu-group {
             width: 100%;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
         }
 
         .menu-group label {
             display: block;
-            font-size: 1rem;
+            font-size: 0.9rem;
             color: #94a3b8;
             margin-bottom: 8px;
             text-transform: uppercase;
@@ -99,15 +124,15 @@
         .wallpaper-btn {
             flex: 1;
             text-align: center;
-            font-size: 0.9rem;
+            font-size: 0.85rem;
             padding: 8px;
         }
 
         .play-btn {
-            margin-top: 20px;
+            margin-top: 10px;
             width: 100%;
             padding: 15px;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: bold;
             color: #0f172a;
             background: #38bdf8;
@@ -128,7 +153,7 @@
 
         /* --- ИГРОВОЙ ЭКРАН --- */
         #game-screen {
-            display: none; /* Скрыто по умолчанию */
+            display: none;
             flex-direction: column;
             align-items: center;
             animation: fadeIn 0.5s ease;
@@ -156,7 +181,7 @@
         .back-btn:hover { color: #fff; }
 
         .status {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: #94a3b8;
             transition: color 0.3s;
             text-align: center;
@@ -211,7 +236,7 @@
         }
 
         .restart-btn {
-            margin-top: 30px;
+            margin-top: 25px;
             padding: 12px 30px;
             font-size: 1.1rem;
             font-weight: bold;
@@ -239,7 +264,7 @@
                 padding: 10px;
             }
             .cell { font-size: 3rem; border-radius: 8px; }
-            h1 { font-size: 2rem; }
+            h1 { font-size: 1.8rem; }
             #main-menu { padding: 20px; }
         }
     </style>
@@ -250,19 +275,28 @@
     <div id="main-menu">
         <h1>Крестики-Нолики PRO</h1>
         
+        <!-- Профиль с Эло -->
+        <div class="profile-box">
+            <div class="profile-info">
+                <h3 id="rank-title">Новичок</h3>
+                <p>Победы: <span id="win-count">0</span> | Поражения: <span id="lose-count">0</span></p>
+            </div>
+            <div class="elo-badge" id="elo-display">0 ELO</div>
+        </div>
+
         <div class="menu-group">
             <label>Сложность бота</label>
             <select id="difficulty-select">
-                <option value="easy">Лёгкая (Новичок)</option>
-                <option value="medium" selected>Средняя (Любитель)</option>
-                <option value="hard">Сложная (Непобедимый)</option>
+                <option value="easy">Лёгкая (+10 ELO)</option>
+                <option value="medium" selected>Средняя (+25 ELO)</option>
+                <option value="hard">Сложная (+50 ELO)</option>
             </select>
         </div>
 
         <div class="menu-group">
             <label>Обои</label>
             <div class="wallpaper-options">
-                <button class="wallpaper-btn" onclick="changeWallpaper('default')">Тёмный космос</button>
+                <button class="wallpaper-btn" onclick="changeWallpaper('default')">Космос</button>
                 <button class="wallpaper-btn" onclick="changeWallpaper('neon')">Неон</button>
                 <button class="wallpaper-btn" onclick="changeWallpaper('nature')">Природа</button>
             </div>
@@ -284,6 +318,47 @@
     </div>
 
     <script>
+        // --- СИСТЕМА ЭЛО И СТАТИСТИКИ ---
+        let playerData = {
+            elo: 0,
+            wins: 0,
+            losses: 0,
+            difficulty: 'medium'
+        };
+
+        // Загрузка сохранений
+        function loadData() {
+            const saved = localStorage.getItem('tictactoe_data');
+            if (saved) {
+                playerData = JSON.parse(saved);
+            }
+            updateUI();
+        }
+
+        // Сохранение
+        function saveData() {
+            localStorage.setItem('tictactoe_data', JSON.stringify(playerData));
+            updateUI();
+        }
+
+        // Получение ранга по Эло
+        function getRank(elo) {
+            if (elo < 100) return "Новичок";
+            if (elo < 300) return "Бронза";
+            if (elo < 600) return "Серебро";
+            if (elo < 1000) return "Золото";
+            if (elo < 1500) return "Платина";
+            return "Грандмастер";
+        }
+
+        // Обновление интерфейса меню
+        function updateUI() {
+            document.getElementById('elo-display').textContent = `${playerData.elo} ELO`;
+            document.getElementById('rank-title').textContent = getRank(playerData.elo);
+            document.getElementById('win-count').textContent = playerData.wins;
+            document.getElementById('lose-count').textContent = playerData.losses;
+        }
+
         // --- ЛОГИКА МЕНЮ ---
         const mainMenu = document.getElementById('main-menu');
         const gameScreen = document.getElementById('game-screen');
@@ -293,7 +368,6 @@
 
         let currentDifficulty = 'medium';
 
-        // Смена обоев
         function changeWallpaper(type) {
             const root = document.documentElement;
             if (type === 'default') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #0f172a, #1e1b4b)');
@@ -301,20 +375,18 @@
             if (type === 'nature') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #064e3b, #065f46)');
         }
 
-        // Переход в игру
         playBtn.addEventListener('click', () => {
             currentDifficulty = difficultySelect.value;
+            playerData.difficulty = currentDifficulty;
             mainMenu.style.display = 'none';
             gameScreen.style.display = 'flex';
             restartGame();
         });
 
-        // Возврат в меню
         backBtn.addEventListener('click', () => {
             gameScreen.style.display = 'none';
             mainMenu.style.display = 'flex';
         });
-
 
         // --- ЛОГИКА ИГРЫ ---
         const boardElement = document.getElementById('board');
@@ -324,6 +396,7 @@
         let board = ['', '', '', '', '', '', '', '', ''];
         let currentPlayer = 'X';
         let gameActive = true;
+        let isGameRated = false; // Флаг, чтобы Эло начислялось 1 раз за игру
         
         const winningConditions = [
             [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -352,7 +425,7 @@
             
             if (gameActive) {
                 statusElement.textContent = "Ход бота...";
-                setTimeout(botMove, 300); // Небольшая задержка для реалистичности
+                setTimeout(botMove, 300);
             }
         }
 
@@ -383,9 +456,23 @@
                 gameActive = false;
                 statusElement.textContent = player === 'X' ? "Ты победил! 🎉" : "Бот победил! 🤖";
                 statusElement.style.color = player === 'X' ? "#22c55e" : "#f43f5e";
+                
                 winningCells.forEach(idx => {
                     boardElement.querySelector(`[data-index="${idx}"]`).classList.add('win');
                 });
+                
+                if (!isGameRated) {
+                    if (player === 'X') {
+                        playerData.wins++;
+                        let eloGain = currentDifficulty === 'easy' ? 10 : currentDifficulty === 'medium' ? 25 : 50;
+                        playerData.elo += eloGain;
+                    } else {
+                        playerData.losses++;
+                        playerData.elo = Math.max(0, playerData.elo - 15);
+                    }
+                    saveData();
+                    isGameRated = true;
+                }
                 return;
             }
 
@@ -408,12 +495,10 @@
             let move = null;
 
             if (currentDifficulty === 'easy') {
-                // Лёгкий: просто случайный ход
                 const freeCells = board.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
                 move = freeCells[Math.floor(Math.random() * freeCells.length)];
             } 
             else if (currentDifficulty === 'medium') {
-                // Средний: пытается выиграть или блокировать
                 move = findBestMove('O') ?? findBestMove('X');
                 if (move === null && board[4] === '') move = 4;
                 if (move === null) {
@@ -422,7 +507,6 @@
                 }
             } 
             else {
-                // Сложный (Непобедимый): использует алгоритм Минимакс
                 move = minimax(board, 'O').index;
             }
 
@@ -445,7 +529,6 @@
             return null;
         }
 
-        // Алгоритм Минимакс для сложного бота
         function minimax(newBoard, player) {
             const availSpots = newBoard.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
 
@@ -504,12 +587,16 @@
             board = ['', '', '', '', '', '', '', '', ''];
             currentPlayer = 'X';
             gameActive = true;
+            isGameRated = false;
             statusElement.textContent = "Твой ход (X)";
             statusElement.style.color = "#94a3b8";
             createBoard();
         }
 
         restartBtn.addEventListener('click', restartGame);
+        
+        // Инициализация при запуске
+        loadData();
     </script>
 </body>
 </html>
