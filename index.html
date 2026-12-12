@@ -12,21 +12,10 @@
         #main-menu { display: flex; flex-direction: column; align-items: center; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); padding: 25px; border-radius: 20px; border: 2px solid #38bdf8; box-shadow: 0 0 30px rgba(56, 189, 248, 0.3); width: 95%; max-width: 420px; animation: fadeIn 0.5s ease; margin: auto; }
         h1 { font-size: 2rem; margin-bottom: 15px; text-transform: uppercase; color: #38bdf8; text-shadow: 0 0 15px rgba(56, 189, 248, 0.7); text-align: center; }
         
-        /* --- ОГОНЁК (СТРИК) --- */
-        .streak-box {
-            display: flex; align-items: center; justify-content: center; gap: 10px;
-            background: rgba(255, 69, 0, 0.2); border: 2px solid #ff4500;
-            padding: 10px 20px; border-radius: 30px; margin-bottom: 15px;
-            box-shadow: 0 0 15px rgba(255, 69, 0, 0.5);
-            animation: pulseFire 2s infinite alternate;
-        }
+        .streak-box { display: flex; align-items: center; justify-content: center; gap: 10px; background: rgba(255, 69, 0, 0.2); border: 2px solid #ff4500; padding: 10px 20px; border-radius: 30px; margin-bottom: 15px; box-shadow: 0 0 15px rgba(255, 69, 0, 0.5); animation: pulseFire 2s infinite alternate; }
         .streak-fire { font-size: 2rem; }
         .streak-text { font-size: 1.5rem; font-weight: bold; color: #ffa500; }
-        
-        @keyframes pulseFire {
-            from { box-shadow: 0 0 10px rgba(255, 69, 0, 0.5); }
-            to { box-shadow: 0 0 25px rgba(255, 69, 0, 0.9); }
-        }
+        @keyframes pulseFire { from { box-shadow: 0 0 10px rgba(255, 69, 0, 0.5); } to { box-shadow: 0 0 25px rgba(255, 69, 0, 0.9); } }
 
         .profile-box { width: 100%; background: #1e293b; border-radius: 12px; padding: 15px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; border: 1px solid #334155; }
         .profile-info h3 { font-size: 1.1rem; color: #f8fafc; margin-bottom: 4px; }
@@ -105,7 +94,6 @@
     <div id="main-menu">
         <h1>Крестики-Нолики PRO</h1>
         
-        <!-- ОГОНЁК (СТРИК) -->
         <div class="streak-box" id="streak-box" style="display: none;">
             <span class="streak-fire">🔥</span>
             <span class="streak-text" id="streak-count">0</span>
@@ -142,7 +130,6 @@
             { id: 'draw', title: 'Миротворец', desc: 'Сделай {n} ничьих', baseN: [1, 2], reward: 25 }
         ];
         
-        // Добавлены поля для стрика: streak (кол-во дней) и lastStreakDate (последняя дата входа)
         let playerData = { elo: 0, wins: 0, losses: 0, difficulty: 'medium', lastDaily: null, unlockedSkins: ['default'], currentSkin: 'default', questDate: null, quests: [], stats: { wins: 0, plays: 0, winStreak: 0, hardWins: 0, draws: 0 }, streak: 0, lastStreakDate: null };
         
         const SKINS = { 
@@ -167,42 +154,33 @@
         }
         
         function loadData() {
-            const saved = localStorage.getItem('tictactoe_data_v4'); // Обновил версию данных
+            const saved = localStorage.getItem('tictactoe_data_v4');
             if (saved) { playerData = { ...playerData, ...JSON.parse(saved) }; if(!playerData.quests) playerData.quests = []; }
-            updateStreak(); // Проверяем стрик
+            updateStreak();
             getDailyQuests(); 
             updateUI();
         }
         
         function saveData() { localStorage.setItem('tictactoe_data_v4', JSON.stringify(playerData)); updateUI(); }
         
-        // --- ЛОГИКА ОГОНЬКА (СТРИКА) ---
         function updateStreak() {
             const today = new Date();
             const todayStr = today.toDateString();
             
             if (!playerData.lastStreakDate) {
-                // Первый заход
-                playerData.streak = 1;
-                playerData.lastStreakDate = todayStr;
+                playerData.streak = 1; playerData.lastStreakDate = todayStr;
             } else {
                 const lastDate = new Date(playerData.lastStreakDate);
                 const diffTime = Math.abs(today - lastDate);
                 const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
                 
                 if (diffDays === 1) {
-                    // Зашел на следующий день
-                    playerData.streak++;
-                    playerData.lastStreakDate = todayStr;
-                    // Даем бонус за стрик
+                    playerData.streak++; playerData.lastStreakDate = todayStr;
                     if (playerData.streak === 3) { playerData.elo += 100; setTimeout(() => showToast("🔥 Стрик 3 дня! +100 ELO"), 1500); }
                     if (playerData.streak === 7) { playerData.elo += 300; setTimeout(() => showToast("🔥 Стрик 7 дней! +300 ELO"), 1500); }
                 } else if (diffDays > 1) {
-                    // Пропустил день - сбрасываем
-                    playerData.streak = 1;
-                    playerData.lastStreakDate = todayStr;
+                    playerData.streak = 1; playerData.lastStreakDate = todayStr;
                 }
-                // Если diffDays === 0, значит зашел сегодня еще раз, ничего не меняем.
             }
             saveData();
         }
@@ -213,7 +191,6 @@
             document.getElementById('win-count').textContent = playerData.wins; 
             document.getElementById('lose-count').textContent = playerData.losses; 
             
-            // Отображение огонька
             const streakBox = document.getElementById('streak-box');
             if (playerData.streak > 0) {
                 streakBox.style.display = 'flex';
@@ -221,9 +198,6 @@
             }
         }
         
-        function checkDailyReward() { // Эта функция больше не нужна, так как стрик дает награды
-        }
-
         function showToast(message) { const t = document.getElementById('toast'); t.textContent = message; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 3000); }
         function getRank(elo) { if (elo < 100) return "Новичок"; if (elo < 300) return "Бронза"; if (elo < 600) return "Серебро"; if (elo < 1000) return "Золото"; if (elo < 1500) return "Платина"; return "Грандмастер"; }
 
@@ -237,7 +211,6 @@
             if (type === 'nature') root.style.setProperty('--bg-image', 'linear-gradient(135deg, #064e3b, #065f46)');
         }
         
-        // --- СМЕНА ФОНА ДОСКИ ---
         let boardBgIndex = 0;
         const boardBgs = ['', 'neon', 'wood'];
         toggleBoardBgBtn.onclick = () => {
