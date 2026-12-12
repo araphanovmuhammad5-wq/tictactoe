@@ -57,7 +57,6 @@
             text-align: center;
         }
 
-        /* Блок профиля (Эло) */
         .profile-box {
             width: 100%;
             background: #1e293b;
@@ -157,6 +156,7 @@
             flex-direction: column;
             align-items: center;
             animation: fadeIn 0.5s ease;
+            position: relative;
         }
 
         .header {
@@ -251,6 +251,73 @@
 
         .restart-btn:hover { background: #0ea5e9; transform: translateY(-2px); }
 
+        /* --- МОДАЛЬНОЕ ОКНО (ВСПЛЫВАЮЩАЯ НАДПИСЬ) --- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(5px);
+            display: none; /* Скрыто по умолчанию */
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.4);
+            transform: scale(0.8);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            max-width: 90%;
+        }
+
+        .modal-overlay.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-title {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px currentColor;
+        }
+
+        .modal-title.win-text { color: #22c55e; }
+        .modal-title.lose-text { color: #f43f5e; }
+        .modal-title.draw-text { color: #94a3b8; }
+
+        .modal-btn {
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #0f172a;
+            background: #38bdf8;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+        }
+
+        .modal-btn:hover {
+            background: #0ea5e9;
+            transform: scale(1.05);
+        }
+
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
@@ -266,6 +333,7 @@
             .cell { font-size: 3rem; border-radius: 8px; }
             h1 { font-size: 1.8rem; }
             #main-menu { padding: 20px; }
+            .modal-title { font-size: 2rem; }
         }
     </style>
 </head>
@@ -275,7 +343,6 @@
     <div id="main-menu">
         <h1>Крестики-Нолики PRO</h1>
         
-        <!-- Профиль с Эло -->
         <div class="profile-box">
             <div class="profile-info">
                 <h3 id="rank-title">Новичок</h3>
@@ -317,6 +384,14 @@
         <button class="restart-btn" id="restart">Начать заново</button>
     </div>
 
+    <!-- ВСПЛЫВАЮЩЕЕ ОКНО (МОДАЛКА) -->
+    <div class="modal-overlay" id="result-modal">
+        <div class="modal-content">
+            <h2 class="modal-title" id="modal-title-text">ПОБЕДА!</h2>
+            <button class="modal-btn" id="modal-play-again">Играть снова</button>
+        </div>
+    </div>
+
     <script>
         // --- СИСТЕМА ЭЛО И СТАТИСТИКИ ---
         let playerData = {
@@ -326,22 +401,17 @@
             difficulty: 'medium'
         };
 
-        // Загрузка сохранений
         function loadData() {
             const saved = localStorage.getItem('tictactoe_data');
-            if (saved) {
-                playerData = JSON.parse(saved);
-            }
+            if (saved) playerData = JSON.parse(saved);
             updateUI();
         }
 
-        // Сохранение
         function saveData() {
             localStorage.setItem('tictactoe_data', JSON.stringify(playerData));
             updateUI();
         }
 
-        // Получение ранга по Эло
         function getRank(elo) {
             if (elo < 100) return "Новичок";
             if (elo < 300) return "Бронза";
@@ -351,7 +421,6 @@
             return "Грандмастер";
         }
 
-        // Обновление интерфейса меню
         function updateUI() {
             document.getElementById('elo-display').textContent = `${playerData.elo} ELO`;
             document.getElementById('rank-title').textContent = getRank(playerData.elo);
@@ -359,12 +428,15 @@
             document.getElementById('lose-count').textContent = playerData.losses;
         }
 
-        // --- ЛОГИКА МЕНЮ ---
+        // --- ЭЛЕМЕНТЫ ИНТЕРФЕЙСА ---
         const mainMenu = document.getElementById('main-menu');
         const gameScreen = document.getElementById('game-screen');
         const playBtn = document.getElementById('play-btn');
         const backBtn = document.getElementById('back-btn');
         const difficultySelect = document.getElementById('difficulty-select');
+        const resultModal = document.getElementById('result-modal');
+        const modalTitle = document.getElementById('modal-title-text');
+        const modalPlayAgain = document.getElementById('modal-play-again');
 
         let currentDifficulty = 'medium';
 
@@ -386,6 +458,7 @@
         backBtn.addEventListener('click', () => {
             gameScreen.style.display = 'none';
             mainMenu.style.display = 'flex';
+            resultModal.classList.remove('show'); // Закрываем модалку при выходе
         });
 
         // --- ЛОГИКА ИГРЫ ---
@@ -396,7 +469,7 @@
         let board = ['', '', '', '', '', '', '', '', ''];
         let currentPlayer = 'X';
         let gameActive = true;
-        let isGameRated = false; // Флаг, чтобы Эло начислялось 1 раз за игру
+        let isGameRated = false;
         
         const winningConditions = [
             [0, 1, 2], [3, 4, 5], [6, 7, 8],
@@ -439,6 +512,59 @@
             checkResult(player);
         }
 
+        // Звуковой сигнал (генерация звука без файлов)
+        function playSound(type) {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            if (type === 'win') {
+                oscillator.type = 'square';
+                oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(880, audioCtx.currentTime + 0.1);
+                oscillator.frequency.exponentialRampToValueAtTime(1320, audioCtx.currentTime + 0.2);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            } else if (type === 'lose') {
+                oscillator.type = 'sawtooth';
+                oscillator.frequency.setValueAtTime(300, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.5);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.5);
+            } else if (type === 'draw') {
+                oscillator.type = 'sine';
+                oscillator.frequency.setValueAtTime(440, audioCtx.currentTime);
+                gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        function showModal(type) {
+            resultModal.classList.add('show');
+            if (type === 'win') {
+                modalTitle.textContent = "ПОБЕДА! 🏆";
+                modalTitle.className = "modal-title win-text";
+                playSound('win');
+            } else if (type === 'lose') {
+                modalTitle.textContent = "ПОРАЖЕНИЕ 💀";
+                modalTitle.className = "modal-title lose-text";
+                playSound('lose');
+            } else {
+                modalTitle.textContent = "НИЧЬЯ 🤝";
+                modalTitle.className = "modal-title draw-text";
+                playSound('draw');
+            }
+        }
+
         function checkResult(player) {
             let roundWon = false;
             let winningCells = [];
@@ -466,9 +592,11 @@
                         playerData.wins++;
                         let eloGain = currentDifficulty === 'easy' ? 10 : currentDifficulty === 'medium' ? 25 : 50;
                         playerData.elo += eloGain;
+                        showModal('win');
                     } else {
                         playerData.losses++;
                         playerData.elo = Math.max(0, playerData.elo - 15);
+                        showModal('lose');
                     }
                     saveData();
                     isGameRated = true;
@@ -480,6 +608,10 @@
                 gameActive = false;
                 statusElement.textContent = "Ничья! 🤝";
                 statusElement.style.color = "#94a3b8";
+                if (!isGameRated) {
+                    showModal('draw');
+                    isGameRated = true;
+                }
                 return;
             }
 
@@ -588,14 +720,15 @@
             currentPlayer = 'X';
             gameActive = true;
             isGameRated = false;
+            resultModal.classList.remove('show'); // Закрываем модалку
             statusElement.textContent = "Твой ход (X)";
             statusElement.style.color = "#94a3b8";
             createBoard();
         }
 
         restartBtn.addEventListener('click', restartGame);
+        modalPlayAgain.addEventListener('click', restartGame);
         
-        // Инициализация при запуске
         loadData();
     </script>
 </body>
